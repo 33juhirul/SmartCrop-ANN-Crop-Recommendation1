@@ -8,8 +8,9 @@ import { CropDetailsPage } from './pages/CropDetailsPage';
 import { AboutPage } from './pages/AboutPage';
 import { useCropPrediction } from './hooks/useCropPrediction';
 import { FarmInput, RecommendedCrop } from './types';
+import { LeafDiseasePage } from './pages/LeafDiseasePage';
 
-type AppView = 'home' | 'features' | 'about' | 'wizard' | 'loading' | 'results' | 'details';
+type AppView = 'home' | 'features' | 'about' | 'wizard' | 'loading' | 'results' | 'details' | 'leaf';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppView>('home');
@@ -41,6 +42,10 @@ export default function App() {
     } else if (section === 'wizard') {
       setCurrentView('wizard');
     }
+  };
+  const handleOpenLeafDetection = () => {
+    setCurrentView('leaf');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleStartWizard = () => {
@@ -94,6 +99,16 @@ export default function App() {
           onNavigateToAbout={() => handleNavigate('about')}
         />
       )}
+      {currentView === 'home' && (
+  <div className="mx-auto max-w-3xl px-4 py-6">
+    <button
+      onClick={handleOpenLeafDetection}
+      className="w-full rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-800"
+    >
+      🌿 Open Rice Leaf Disease Detection
+    </button>
+  </div>
+)}
 
       {/* 2. Wizard Multi-Step Farm Input */}
       {currentView === 'wizard' && (
@@ -137,6 +152,12 @@ export default function App() {
       {currentView === 'about' && (
         <AboutPage onStartWizard={handleStartWizard} />
       )}
+      {/* 7. Leaf Disease Detection */}
+{currentView === 'leaf' && (
+  <LeafDiseasePage
+    onBack={() => setCurrentView('home')}
+  />
+)}
     </MainLayout>
   );
 }

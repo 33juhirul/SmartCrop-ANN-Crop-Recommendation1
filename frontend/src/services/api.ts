@@ -6,7 +6,7 @@ import {
 
 import { CROP_DATABASE } from '../data/cropDetailsData';
 
-const BACKEND_API_URL = 'http://127.0.0.1:5000/api/predict';
+const BACKEND_API_URL = 'http://127.0.0.1:5001/api/predict';
 
 export async function predictCropRecommendations(
   input: FarmInput

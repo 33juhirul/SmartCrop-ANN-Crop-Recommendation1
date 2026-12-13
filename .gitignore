@@ -224,3 +224,10 @@ __pycache__/
 *.pyc
 .env
 outputs/notebooks_task5.zip
+# macOS files
+.DS_Store
+**/.DS_Store
+
+# Local backup files
+*.backup
+app.py.backup

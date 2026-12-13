@@ -34,6 +34,7 @@ export function useCropPrediction() {
 
   const runPrediction = useCallback(async (customInput?: FarmInput) => {
     const inputData = customInput || inputs;
+    setInputs(inputData);
     setIsLoading(true);
     setError(null);
     setLoadingProgress(10);

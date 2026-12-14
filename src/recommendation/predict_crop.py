@@ -193,3 +193,68 @@ if __name__ == "__main__":
         for rec in recommend(d, "Maha"):
             print(f"    {rec['crop']:20s} {rec['confidence']:.3f}")
         print()
+
+
+# Bangladesh-specific recommendation using manual soil inputs
+def list_bangladesh_districts():
+    path = PROC_DIR / "bangladesh" / "weather_data" / "weather_seasonal_by_district.csv"
+    weather = pd.read_csv(path)
+    return sorted(weather["district"].dropna().unique().tolist())
+
+
+def recommend_bangladesh_manual(
+    district, season, N, P, K, ph, top_k=3
+):
+    _lazy_load()
+
+    valid_seasons = ["Rabi", "Kharif-I", "Kharif-II"]
+
+    if season not in valid_seasons:
+        raise ValueError("Invalid Bangladesh season.")
+
+    weather_path = (
+        PROC_DIR / "bangladesh" / "weather_data"
+        / "weather_seasonal_by_district.csv"
+    )
+
+    if "weather_bangladesh" not in _state:
+        _state["weather_bangladesh"] = pd.read_csv(weather_path)
+
+    weather = _state["weather_bangladesh"]
+
+    subset = weather[
+        (weather["district"].str.lower() == district.strip().lower())
+        & (weather["season"] == season)
+    ]
+
+    if subset.empty:
+        raise ValueError(f"No Bangladesh weather data for {district} / {season}")
+
+    weather_features = {
+        "temperature": float(subset["temperature_avg_c"].mean()),
+        "humidity": float(subset["humidity_percent"].mean()),
+        "rainfall": float(subset["rainfall_mm_total"].mean()),
+    }
+
+    features = {
+        "N": float(N),
+        "P": float(P),
+        "K": float(K),
+        "ph": float(ph),
+        **weather_features,
+    }
+
+    vector = np.array([[features[col] for col in FEATURE_ORDER]])
+
+    predictions = _predict(vector, top_k)
+
+    return {
+        "district": district,
+        "season": season,
+        "weather_period": "2000-2025 historical seasonal average",
+        "features": {
+            key: round(value, 2)
+            for key, value in features.items()
+        },
+        "predictions": predictions,
+    }

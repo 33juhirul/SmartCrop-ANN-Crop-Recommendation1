@@ -7,7 +7,7 @@ import {
 import { CROP_DATABASE } from '../data/cropDetailsData';
 
 const BACKEND_API_URL =
-  `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001'}/api/predict`;
+  `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:5001'}/api/bangladesh/predict`;
 
 export async function predictCropRecommendations(
   input: FarmInput
@@ -22,6 +22,11 @@ export async function predictCropRecommendations(
     body: JSON.stringify({
       district: input.district,
       season: input.season,
+      N: input.N,
+      P: input.P,
+      K: input.K,
+      ph: input.ph,
+      top_k: 6,
     }),
   });
 

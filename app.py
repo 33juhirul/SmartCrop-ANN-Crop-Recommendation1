@@ -12,7 +12,7 @@ from flask_cors import CORS
 import tensorflow as tf
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
-from src.recommendation.predict_crop import recommend_with_context, list_districts
+from src.recommendation.predict_crop import recommend_with_context, list_districts, recommend_bangladesh_manual, list_bangladesh_districts
 
 
 app = Flask(__name__)
@@ -122,6 +122,72 @@ def predict():
         return jsonify({
             "error": str(e)
         }), 500
+
+
+
+# Bangladesh district list
+@app.route('/api/bangladesh/districts', methods=['GET'])
+def get_bangladesh_districts():
+    try:
+        return jsonify({
+            "districts": list_bangladesh_districts(),
+            "seasons": ["Rabi", "Kharif-I", "Kharif-II"]
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# Bangladesh ANN crop prediction
+@app.route('/api/bangladesh/predict', methods=['POST'])
+def predict_bangladesh():
+    try:
+        data = request.get_json(silent=True) or {}
+
+        district = str(data.get("district", "")).strip()
+        season = str(data.get("season", "")).strip()
+
+        if district not in list_bangladesh_districts():
+            return jsonify({"error": "Invalid Bangladesh district."}), 400
+
+        if season not in ["Rabi", "Kharif-I", "Kharif-II"]:
+            return jsonify({"error": "Invalid Bangladesh season."}), 400
+
+        values = {}
+        for key in ["N", "P", "K", "ph"]:
+            try:
+                values[key] = float(data[key])
+            except (KeyError, TypeError, ValueError):
+                return jsonify({"error": f"Valid {key} value is required."}), 400
+
+            if not np.isfinite(values[key]):
+                return jsonify({"error": f"{key} must be a finite number."}), 400
+
+        top_k = int(data.get("top_k", 3))
+        if not 1 <= top_k <= 15:
+            return jsonify({"error": "top_k must be between 1 and 15."}), 400
+
+        result = recommend_bangladesh_manual(
+            district=district,
+            season=season,
+            N=values["N"],
+            P=values["P"],
+            K=values["K"],
+            ph=values["ph"],
+            top_k=top_k
+        )
+
+        return jsonify({
+            **result,
+            "recommended_crops": [
+                {"name": item["crop"], "score": item["confidence"]}
+                for item in result["predictions"]
+            ],
+            "model_note": "Prototype: existing ANN model trained on Sri Lankan crop data; Bangladesh-specific validation is not yet completed."
+        })
+
+    except Exception as e:
+        print("Bangladesh prediction error:", e)
+        return jsonify({"error": str(e)}), 500
 
 
 # CNN leaf disease prediction

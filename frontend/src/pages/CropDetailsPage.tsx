@@ -195,7 +195,7 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
               <Award className="w-5 h-5 text-green-200" />
 
               <span className="font-semibold">
-                ANN Confidence
+                ANN Model Score
               </span>
 
               <span className="font-extrabold text-xl">
@@ -273,10 +273,10 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
           >
             For <strong>{district}</strong> during the{' '}
             <strong>{season}</strong> season, SmartCrop retrieved the
-            relevant regional soil conditions and seasonal forecast
-            weather conditions. These seven numerical features were
+            manually entered soil values and historical seasonal
+            weather averages for the selected district. These seven numerical features were
             prepared and supplied to the trained Artificial Neural
-            Network. The model assigned{' '}
+            Network. The model produced a score of{' '}
             <strong className="text-[#347a40]">
               {confidence.toFixed(1)}%
             </strong>{' '}
@@ -370,8 +370,8 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
                 mb-5
               "
             >
-              Regional soil information for {district} was retrieved
-              and used as part of the ANN input.
+              These soil nutrient values were manually entered by the
+              user and supplied to the ANN model.
             </p>
 
             <div className="grid grid-cols-2 gap-3">
@@ -467,7 +467,7 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
                   text-[#20362a]
                 "
               >
-                Forecast Weather Features
+                Historical Seasonal Weather
               </h2>
 
             </div>
@@ -480,8 +480,8 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
                 mb-5
               "
             >
-              Forecast weather conditions for the {season} season were
-              combined with the soil information before prediction.
+              Historical average weather data for the {season} season
+              in {district} was combined with the soil inputs.
             </p>
 
             <div
@@ -546,6 +546,21 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
 
           </div>
 
+        </div>
+
+        <div className="mt-7 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+          <h2 className="font-extrabold text-amber-900">
+            Research Prototype – Model Limitation
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-amber-800">
+            This ANN model was originally trained using Sri Lankan crop
+            data. Bangladesh-specific agricultural training and validation
+            have not yet been completed. The displayed model score represents
+            the model's relative prediction output, not the probability of
+            successful cultivation or guaranteed yield. Please verify crop
+            suitability with local agricultural experts before making
+            farming decisions.
+          </p>
         </div>
 
         {/* Pipeline */}
@@ -625,7 +640,7 @@ export const CropDetailsPage: React.FC<CropDetailsPageProps> = ({
                 font-bold
               "
             >
-              3. Weather Forecast
+              3. Historical Weather Data
             </div>
 
             <div

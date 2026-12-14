@@ -1,4 +1,4 @@
-export type SeasonType = 'Yala' | 'Maha';
+export type SeasonType = 'Rabi' | 'Kharif-I' | 'Kharif-II';
 
 export type SoilType =
   | 'Clay'
@@ -15,6 +15,10 @@ export type IrrigationType =
 export interface FarmInput {
   district: string;
   season: SeasonType;
+  N: number;
+  P: number;
+  K: number;
+  ph: number;
   landSize: number;
   soilType: SoilType;
   irrigation: IrrigationType;

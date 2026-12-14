@@ -14,8 +14,12 @@ const LOADING_MESSAGES = [
 
 export function useCropPrediction() {
   const [inputs, setInputs] = useState<FarmInput>({
-    district: 'Nuwara Eliya',
-    season: 'Yala',
+    district: 'Dhaka',
+    season: 'Rabi',
+    N: 90,
+    P: 42,
+    K: 43,
+    ph: 6.5,
     landSize: 2.5,
     soilType: 'Loam',
     irrigation: 'Rain-fed',

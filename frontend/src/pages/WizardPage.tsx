@@ -6,9 +6,9 @@ import {
 } from '../types';
 
 import {
-  SRI_LANKAN_DISTRICTS,
-  SRI_LANKAN_SEASONS,
-} from '../data/sriLankaData';
+  BANGLADESH_DISTRICTS,
+  BANGLADESH_SEASONS,
+} from '../data/bangladeshData';
 
 import {
   ArrowLeft,
@@ -127,9 +127,9 @@ export const WizardPage: React.FC<WizardPageProps> = ({
               </h2>
 
               <p className="mt-3 text-sm text-green-50/90 leading-relaxed">
-                SmartCrop automatically combines soil information
-                and forecast weather conditions for your selected
-                district and cultivation season.
+                SmartCrop combines your soil nutrient inputs with
+                historical seasonal weather data from your selected
+                Bangladesh district.
               </p>
 
             </div>
@@ -166,7 +166,7 @@ export const WizardPage: React.FC<WizardPageProps> = ({
               </h1>
 
               <p className="mt-2 text-sm text-stone-500">
-                Only two selections are required.
+                Enter your farm location, season and soil nutrient values.
               </p>
 
             </div>
@@ -220,7 +220,7 @@ export const WizardPage: React.FC<WizardPageProps> = ({
                   required
                 >
 
-                  {SRI_LANKAN_DISTRICTS.map(
+                  {BANGLADESH_DISTRICTS.map(
                     (district) => (
 
                       <option
@@ -256,7 +256,7 @@ export const WizardPage: React.FC<WizardPageProps> = ({
 
                 <div className="grid grid-cols-2 gap-4">
 
-                  {SRI_LANKAN_SEASONS.map(
+                  {BANGLADESH_SEASONS.map(
                     (season) => {
 
                       const selected =
@@ -344,6 +344,52 @@ export const WizardPage: React.FC<WizardPageProps> = ({
 
 
 
+              {/* Soil Nutrient Inputs */}
+              <div className="mb-8">
+                <label className="flex items-center gap-2 font-bold text-[#263a2d] mb-3">
+                  <Sprout className="w-5 h-5 text-[#4e8d3e]" />
+                  Soil Nutrient Information
+                </label>
+
+                <p className="text-xs text-stone-500 mb-4">
+                  Enter values from your soil test report.
+                </p>
+
+                <div className="grid grid-cols-2 gap-4">
+                  {([
+                    { key: 'N', label: 'Nitrogen (N)', value: inputs.N },
+                    { key: 'P', label: 'Phosphorus (P)', value: inputs.P },
+                    { key: 'K', label: 'Potassium (K)', value: inputs.K },
+                    { key: 'ph', label: 'Soil pH', value: inputs.ph },
+                  ] as const).map((field) => (
+                    <div key={field.key}>
+                      <label
+                        htmlFor={`soil-${field.key}`}
+                        className="block text-sm font-semibold text-stone-700 mb-2"
+                      >
+                        {field.label}
+                      </label>
+                      <input
+                        id={`soil-${field.key}`}
+                        type="number"
+                        required
+                        min={field.key === 'ph' ? 0 : 0}
+                        max={field.key === 'ph' ? 14 : undefined}
+                        step="any"
+                        value={field.value}
+                        onChange={(e) =>
+                          setInputs({
+                            ...inputs,
+                            [field.key]: Number(e.target.value),
+                          })
+                        }
+                        className="w-full rounded-xl border border-[#d7e1d2] bg-[#fafcf8] px-4 py-3 text-stone-800 font-semibold outline-none focus:border-[#5b9945] focus:ring-4 focus:ring-green-100"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Automatic Data Note */}
 
               <div className="
@@ -369,9 +415,10 @@ export const WizardPage: React.FC<WizardPageProps> = ({
                   text-stone-600
                   leading-relaxed
                 ">
-                  Soil N, P, K and pH values plus forecast
-                  temperature, humidity and rainfall will be
-                  retrieved automatically.
+                  Enter your soil N, P, K and pH values below.
+                  Historical temperature, humidity and rainfall
+                  will be retrieved automatically for your district
+                  and selected season (2000–2025 dataset).
                 </p>
 
               </div>

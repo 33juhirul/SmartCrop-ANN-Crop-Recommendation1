@@ -230,7 +230,7 @@ export const CropCard: React.FC<CropCardProps> = ({
               font-bold
               text-[#2c4032]
             ">
-              ANN Confidence
+              ANN Model Score
             </span>
 
           </div>
@@ -284,9 +284,7 @@ export const CropCard: React.FC<CropCardProps> = ({
           leading-relaxed
           mt-4
         ">
-          Ranked by the SmartCrop Artificial
-          Neural Network using soil and forecast
-          weather conditions.
+          Ranked by the existing ANN model using manually entered soil values and historical seasonal weather features.
         </p>
 
         <div className="
